@@ -8,6 +8,13 @@ El proyecto consiste en una plataforma de comercio electrónico que permite a lo
 
 El sistema cuenta con un panel de administración desarrollado con Django, desde donde se pueden gestionar productos, categorías y marcas, facilitando la administración del catálogo de la tienda.
 
+## Consideraciones para la puesta en marcha
+
+- **Migración de datos:** Para trasladar el proyecto a un entorno de producción, será necesario desarrollar y ejecutar scripts que permitan migrar los datos existentes, incluyendo productos, categorías, marcas, imágenes, precios, stock y demás información asociada.
+- **Migración de imágenes:** Se deberán contemplar scripts o procesos para trasladar las imágenes de los productos y actualizar correctamente sus respectivas rutas o referencias en la base de datos.
+- **Mercado Pago:** La integración y las credenciales de la API de Mercado Pago incluidas actualmente en el proyecto no son funcionales para realizar pagos reales o de prueba. El usuario deberá configurar sus propias credenciales y probar la integración utilizando una cuenta de prueba de Mercado Pago antes de cualquier implementación.
+- **Validación:** Se recomienda verificar el funcionamiento de las operaciones principales, especialmente el catálogo, la gestión de inventario y el proceso de pagos, antes de desplegar el sistema en producción.
+
 ## Funcionalidades principales
 
 - **Catálogo de productos:** visualización de productos con fotografías, precios y descripciones.
