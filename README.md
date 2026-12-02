@@ -1,15 +1,24 @@
 # E-commerce Licorería Sanricks
 
-Sistema de comercio electrónico desarrollado para **Licorería Sanricks**, con una arquitectura separada entre el backend y el sistema del cliente. El proyecto utiliza Django y Python para la lógica del servidor, MySQL para la gestión de datos e integra la API de Mercado Pago para el procesamiento de pagos.
+Sistema de comercio electrónico desarrollado para **Licorería Sanricks**, utilizando Python y Django para la gestión de la tienda, los productos, el inventario y el proceso de compra. Incorpora una interfaz web dinámica y una integración con la API de Mercado Pago para gestionar el flujo de pagos electrónicos.
 
 ## Descripción del proyecto
 
-El objetivo del proyecto es implementar una plataforma de comercio electrónico que permita ofrecer productos de una licorería mediante una interfaz web para clientes, con un backend encargado de gestionar la lógica y la comunicación con los servicios necesarios para el funcionamiento de la tienda.
+El proyecto consiste en una plataforma de comercio electrónico que permite a los clientes explorar un catálogo de productos, consultar sus características, gestionar un carrito de compras y realizar el proceso de compra mediante una integración con Mercado Pago.
 
-El desarrollo contempla dos componentes principales:
+El sistema cuenta con un panel de administración desarrollado con Django, desde donde se pueden gestionar productos, categorías y marcas, facilitando la administración del catálogo de la tienda.
 
-- **Backend:** aplicación desarrollada con Python y Django, conectada a una base de datos MySQL e integrada con la API de Mercado Pago.
-- **Sistema del cliente:** interfaz web desarrollada con HTML, CSS, Bootstrap y AJAX.
+## Funcionalidades principales
+
+- **Catálogo de productos:** visualización de productos con fotografías, precios y descripciones.
+- **Filtrado de productos:** búsqueda y filtrado por categorías y marcas.
+- **Detalle de productos:** información individual y visualización de productos relacionados.
+- **Carrito de compras:** incorporación, eliminación y actualización de cantidades de productos.
+- **Gestión de inventario:** control de existencias y disponibilidad de productos.
+- **Proceso de compra:** registro de información de entrega y confirmación.
+- **Integración de pagos:** generación de preferencias de pago y redirección a Mercado Pago.
+- **Panel administrativo:** gestión de productos, categorías, marcas y contenido de la tienda.
+- **Gestión de imágenes:** almacenamiento y visualización de fotografías de productos.
 
 ## Tecnologías utilizadas
 
@@ -17,108 +26,153 @@ El desarrollo contempla dos componentes principales:
 |---|---|
 | Python | Lenguaje de programación del backend |
 | Django | Framework de desarrollo web |
-| MySQL | Sistema de gestión de bases de datos |
-| HTML5 | Estructura de la interfaz web |
-| CSS3 | Estilos y presentación |
-| Bootstrap | Diseño y componentes de interfaz |
-| JavaScript / AJAX | Interactividad y comunicación asíncrona |
-| Mercado Pago API | Integración de pagos |
+| SQLite | Gestión de base de datos |
+| HTML5 | Estructura de las páginas web |
+| CSS3 | Diseño y presentación de la interfaz |
+| Bootstrap | Componentes y diseño adaptable |
+| JavaScript | Interactividad del sistema |
+| AJAX | Comunicación asíncrona con el servidor |
+| Mercado Pago API | Integración del flujo de pagos |
 
 ## Arquitectura del proyecto
 
-El repositorio contiene los dos componentes que conforman el sistema:
+El sistema utiliza una arquitectura web basada en Django, integrando la lógica del servidor, la gestión de datos y las interfaces del cliente mediante plantillas HTML.
 
-```text
+\`\`\`text
 ecommerce-licoreria-sanricks/
 │
-├── backend/
-│   └── Aplicación Django
-│       ├── manage.py
-│       ├── aplicaciones/
-│       ├── configuración/
-│       └── ...
+├── sanricks/
+│   │
+│   ├── app_sanricks/
+│   │   ├── migrations/
+│   │   ├── templates/
+│   │   │   └── app_sanricks/
+│   │   ├── models.py
+│   │   ├── views.py
+│   │   ├── forms.py
+│   │   └── admin.py
+│   │
+│   ├── sanricks/
+│   │   ├── settings.py
+│   │   ├── urls.py
+│   │   ├── wsgi.py
+│   │   └── asgi.py
+│   │
+│   ├── media/
+│   │   └── productos/
+│   │
+│   ├── static/
+│   │   └── img/
+│   │
+│   ├── manage.py
+│   └── hola_mundo.sqlite3
 │
-├── cliente/
-│   └── Sistema web del cliente
-│       ├── HTML
-│       ├── CSS
-│       ├── JavaScript
-│       └── recursos gráficos
-│
-├── .gitignore
 └── README.md
-```
+\`\`\`
 
-*Nota: la estructura es representativa. Los nombres de las carpetas y archivos deben coincidir con los que finalmente tenga el repositorio.*
+*Nota: la base de datos SQLite se genera localmente al ejecutar las migraciones y no es necesario incluirla en el repositorio.*
+
+## Base de datos
+
+El proyecto utiliza **SQLite** como sistema de gestión de base de datos en el entorno de desarrollo.
+
+La base de datos almacena la información relacionada con los productos, categorías, marcas, carritos de compra y entregas.
+
+SQLite permite ejecutar el proyecto sin instalar ni configurar un servidor de base de datos independiente.
 
 ## Integración con Mercado Pago
 
-El proyecto incorpora la API de Mercado Pago para integrar funcionalidades relacionadas con el procesamiento de pagos electrónicos.
+El sistema incorpora la API de Mercado Pago para implementar el flujo de pagos electrónicos.
 
-Las credenciales y los tokens de acceso deben mantenerse protegidos y fuera del repositorio público.
+La integración contempla:
+
+- Generación de preferencias de pago a partir de los productos del carrito.
+- Configuración de información del comprador.
+- Redirección hacia Mercado Pago.
+- URLs de retorno para los estados de pago exitoso, fallido y pendiente.
+
+Las credenciales y los tokens de acceso deben configurarse mediante variables de entorno y mantenerse fuera del repositorio.
 
 ## Instalación y ejecución
 
 ### Requisitos previos
 
-- Python 3.
+- Python 3.12.
 - pip.
-- MySQL Server.
 - Git.
+- Credenciales de Mercado Pago para habilitar la integración de pagos.
 
 ### 1. Clonar el repositorio
 
-```bash
+\`\`\`bash
 git clone https://github.com/andy-hernandez-dev/ecommerce-licoreria-sanricks.git
-```
+\`\`\`
 
-### 2. Acceder al backend
+### 2. Acceder al proyecto Django
 
-```bash
-cd ecommerce-licoreria-sanricks/backend
-```
+\`\`\`bash
+cd ecommerce-licoreria-sanricks/sanricks
+\`\`\`
 
 ### 3. Crear un entorno virtual
 
-```bash
+\`\`\`bash
 python -m venv venv
-```
+\`\`\`
 
-Activarlo en Windows:
+Activar el entorno virtual en Windows:
 
-```bash
-venv\Scripts\activate
-```
+\`\`\`powershell
+.\venv\Scripts\Activate.ps1
+\`\`\`
 
-### 4. Instalar dependencias
+### 4. Instalar las dependencias
 
-Si el backend incluye un archivo `requirements.txt`:
+\`\`\`bash
+python -m pip install Django==5.1.1 mercadopago Pillow
+\`\`\`
 
-```bash
-pip install -r requirements.txt
-```
+### 5. Configurar las variables de entorno
 
-### 5. Configurar la base de datos
+En PowerShell, configurar las credenciales necesarias:
 
-Crear la base de datos MySQL y configurar los parámetros de conexión correspondientes en los ajustes del proyecto Django.
+\`\`\`powershell
+$env:DJANGO_SECRET_KEY="tu_clave_secreta"
+$env:MERCADOPAGO_ACCESS_TOKEN="tu_access_token"
+$env:EMAIL_HOST_PASSWORD="tu_contraseña_de_aplicacion"
+\`\`\`
 
-También deben configurarse las credenciales necesarias para la integración con Mercado Pago.
+La configuración de correo electrónico es necesaria para las funcionalidades que utilizan el servicio SMTP.
 
-**Importante:** no publicar contraseñas, claves privadas ni tokens de acceso.
+### 6. Crear las tablas de la base de datos
 
-### 6. Ejecutar migraciones
-
-```bash
+\`\`\`bash
 python manage.py migrate
-```
+\`\`\`
 
-### 7. Iniciar el servidor Django
+### 7. Crear un usuario administrador
 
-```bash
+\`\`\`bash
+python manage.py createsuperuser
+\`\`\`
+
+### 8. Iniciar el servidor
+
+\`\`\`bash
 python manage.py runserver
-```
+\`\`\`
 
-La ejecución del sistema del cliente dependerá de su estructura y de la configuración de comunicación con el backend.
+El sistema estará disponible en:
+
+http://127.0.0.1:8000/
+
+### Panel de administración
+
+El panel administrativo de Django se encuentra disponible en:
+
+http://127.0.0.1:8000/admin/
+
+Desde allí se pueden administrar los productos, categorías y marcas de la tienda.
 
 ## Autor
 
@@ -130,4 +184,4 @@ GitHub: [andy-hernandez-dev](https://github.com/andy-hernandez-dev)
 
 ---
 
-Desarrollado como proyecto de comercio electrónico utilizando tecnologías de desarrollo web, bases de datos e integración de servicios de pago.
+Desarrollado como proyecto de comercio electrónico, aplicando tecnologías de desarrollo web, gestión de bases de datos e integración de servicios externos de pago.
