@@ -10,8 +10,8 @@ El sistema cuenta con un panel de administración desarrollado con Django, desde
 
 ## Consideraciones para la puesta en marcha
 
-- **Migración de datos:** Para trasladar el proyecto a un entorno de producción, será necesario desarrollar y ejecutar scripts que permitan migrar los datos existentes, incluyendo productos, categorías, marcas, imágenes, precios, stock y demás información asociada.
-- **Migración de imágenes:** Se deberán contemplar scripts o procesos para trasladar las imágenes de los productos y actualizar correctamente sus respectivas rutas o referencias en la base de datos.
+- **Migración de datos:** Para trasladar el proyecto a un entorno de producción, será necesario ejecutar los scripts incluidos que permitan migrar los datos existentes, incluyendo productos, categorías, marcas, imágenes, precios, stock y demás información asociada.
+- **Migración de imágenes:** Se deberánejecutar los scripts o procesos incluidos para trasladar las imágenes de los productos y actualizar correctamente sus respectivas rutas o referencias en la base de datos.
 - **Mercado Pago:** La integración y las credenciales de la API de Mercado Pago que este proyecto contenga no son funcionales para realizar pagos reales o de prueba. El usuario deberá configurar sus propias credenciales y probar la integración utilizando una cuenta de prueba de Mercado Pago antes de cualquier implementación.
 - **Validación:** Se recomienda verificar el funcionamiento de las operaciones principales, especialmente el catálogo, la gestión de inventario y el proceso de pagos, antes de desplegar el sistema en producción.
 
